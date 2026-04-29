@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://c6c1wl7u51pe5"]
+
+[ext_resource type="Texture2D" uid="uid://ch4m6t080nii8" path="res://9AB3DB13-70ED-4BDC-94B7-6F7A66FB6012.png" id="1_bjsin"]
+[ext_resource type="Script" uid="uid://cuw6ct2i37nl8" path="res://start_menu.gd" id="1_x2ose"]
+[ext_resource type="FontFile" uid="uid://clxorn4nwti35" path="res://04B_30__.TTF" id="3_1i405"]
+[ext_resource type="Texture2D" uid="uid://sccs8imauhyo" path="res://star_yellow.png" id="4_dufka"]
+[ext_resource type="AudioStream" uid="uid://bbkbvde5uemd2" path="res://the_mountain-game-game-music-508018.wav" id="5_kv8bl"]
+[ext_resource type="AudioStream" uid="uid://dotpatujjwyqe" path="res://dragon-studio-christmas-twinkle-effect-451850.mp3" id="6_kv8bl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_udh0m"]
+texture = ExtResource("1_bjsin")
+modulate_color = Color(0.6419339, 0.64193404, 0.64193374, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iren0"]
+bg_color = Color(0.9788111, 0.9632923, 0.96463305, 0.96862745)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.9137255, 0.30588236, 1)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ohhjy"]
+bg_color = Color(0.11793306, 0.22122043, 0.5579871, 0.96862745)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.9137255, 0.30588236, 1)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hi58v"]
+bg_color = Color(0.20392157, 0.34901962, 0.60784316, 0.96862745)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.18000486, 0.18000486, 0.18000486, 0.6)
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ewvx"]
+
+[node name="StartMenu" type="Control" unique_id=1226222757]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x2ose")
+
+[node name="Panel" type="Panel" parent="." unique_id=1858576292]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 647.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_udh0m")
+
+[node name="Label" type="Label" parent="." unique_id=410803932]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -331.0
+offset_top = -231.0
+offset_right = 380.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9685077, 0.9717161, 0.9993877, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_y = 19
+theme_override_fonts/font = ExtResource("3_1i405")
+theme_override_font_sizes/font_size = 100
+text = "Welcome"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1946054240]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -257.0
+offset_top = -75.0
+offset_right = 265.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1840186058]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.1427944, 0.10963332, 0.30561143, 1)
+theme_override_colors/font_focus_color = Color(0.6986428, 0.800477, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.69803923, 0.8, 1, 1)
+theme_override_colors/font_hover_color = Color(0.49803922, 0.6627451, 1, 1)
+theme_override_fonts/font = ExtResource("3_1i405")
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_iren0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ohhjy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hi58v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2ewvx")
+text = "Back Through Portal"
+
+[node name="StarBurst" type="CPUParticles2D" parent="VBoxContainer/Button" unique_id=1218974175]
+position = Vector2(239, 37)
+emitting = false
+amount = 20
+texture = ExtResource("4_dufka")
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(120, 10)
+direction = Vector2(0, 0)
+spread = 160.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 120.0
+initial_velocity_max = 280.0
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+scale_amount_min = 0.08
+scale_amount_max = 0.18
+color = Color(0.9529412, 0.85882354, 0.22745098, 1)
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1172261023]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.1427944, 0.10963332, 0.30561143, 1)
+theme_override_colors/font_focus_color = Color(0.6986428, 0.800477, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.69803923, 0.8, 1, 1)
+theme_override_colors/font_hover_color = Color(0.49803922, 0.6627451, 1, 1)
+theme_override_fonts/font = ExtResource("3_1i405")
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_iren0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ohhjy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hi58v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2ewvx")
+text = "Invoke the Starspell"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="VBoxContainer" unique_id=1077334988]
+stream = ExtResource("5_kv8bl")
+
+[node name="StarMusic" type="AudioStreamPlayer" parent="." unique_id=610959624]
+stream = ExtResource("6_kv8bl")
+
+[connection signal="mouse_entered" from="VBoxContainer/Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
